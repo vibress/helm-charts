@@ -24,3 +24,7 @@ No download URL, package name, install command or compatibility claim is adverti
 ## License
 
 Proposed MIT license: see [LICENSE.proposed](LICENSE.proposed). Adoption and publication require the repository owner's decision.
+
+## Kubernetes planning contract
+
+See [deployment contract](docs/KUBERNETES.md) and [planning values schema](contracts/values.schema.json). This is not an installable Helm chart.
