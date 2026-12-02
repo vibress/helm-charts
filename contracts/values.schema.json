@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vibress Kubernetes planning values (preview; not installable)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "version",
+    "coreRevision",
+    "descriptorSha256",
+    "images",
+    "siteUrl",
+    "secretRefs",
+    "contentClaim",
+    "migrationPolicy"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "coreRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "descriptorSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "images": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "api",
+        "worker",
+        "web",
+        "admin",
+        "portal",
+        "gateway"
+      ],
+      "properties": {
+        "api": {
+          "type": "string",
+          "pattern": "^ghcr\\.io/vibress/api@sha256:[a-f0-9]{64}$"
+        },
+        "worker": {
+          "type": "string",
+          "pattern": "^ghcr\\.io/vibress/worker@sha256:[a-f0-9]{64}$"
+        },
+        "web": {
+          "type": "string",
+          "pattern": "^ghcr\\.io/vibress/web@sha256:[a-f0-9]{64}$"
+        },
+        "admin": {
+          "type": "string",
+          "pattern": "^ghcr\\.io/vibress/admin@sha256:[a-f0-9]{64}$"
+        },
+        "portal": {
+          "type": "string",
+          "pattern": "^ghcr\\.io/vibress/portal@sha256:[a-f0-9]{64}$"
+        },
+        "gateway": {
+          "type": "string",
+          "pattern": "^ghcr\\.io/vibress/gateway@sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    "siteUrl": {
+      "type": "string",
+      "pattern": "^https://[^/\\s?#@]+/?$"
+    },
+    "secretRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "migration",
+        "api",
+        "worker",
+        "web"
+      ],
+      "properties": {
+        "migration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 63,
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+        },
+        "api": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 63,
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+        },
+        "worker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 63,
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+        },
+        "web": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 63,
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+        }
+      }
+    },
+    "contentClaim": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+    },
+    "migrationPolicy": {
+      "const": "offline-quiesced-operator"
+    }
+  }
+}
